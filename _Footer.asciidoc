@@ -1,0 +1,27 @@
+  r=10
+    ther=10;
+    t=1;
+    Label=[];
+    Outlier=[];
+    count=zeros(1,Row);
+for i=1:Row
+    for j=1:Row
+        if i==j
+            continue;
+        end
+        %计算两点之间的距离
+        dist=sqrt(sum((D(i,:)-D(j,:)).^2));%欧式距离
+        %如果dayu距离门限，计数器加一
+        if dist>26;
+            count(i)=count(i)+1;
+        end
+    end
+    %如果dayu分数门限，则为离群点
+    if count(i)>f*Row
+       Outlier(size(Outlier,1)+1,:)=D(i,:); 
+       Label(t)=i;
+       t=t+1;
+    end
+    
+end
+number=size(Outlier,1)
